@@ -204,7 +204,7 @@ export default function App() {
   return (
     <div className="min-h-[100svh] bg-[#F6F6F4] text-[#0D0D0D] relative overflow-x-clip pb-24 md:pb-0">
       {/* Crisp Solid Sticky Header */}
-      <header className="sticky top-0 z-40 h-16 bg-[#0D0D0D]/70 backdrop-blur-md border-b border-white/10">
+      <header className="sticky top-0 z-40 h-16 bg-[#0D0D0D] border-b border-white/10">
         <div className="max-w-[1440px] h-full mx-auto px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
           <a
             href="#top"
@@ -717,10 +717,14 @@ export default function App() {
               })}
             </div>
 
+            <RoyalPlan lang={lang} />
             <div className="mt-8 rounded-[24px] bg-white border border-[#E2E2DC] p-6 sm:p-8">
               <h3 className="font-display font-bold text-xl text-[#0D0D0D]">
                 {lang === 'ar' ? 'شروط الدفع والتسليم' : 'Payment and delivery terms'}
               </h3>
+              <p className="mt-1 text-sm text-[#52524E]">
+                {lang === 'ar' ? 'تنطبق على باقات تصميم وتطوير المواقع، أما اشتراكات الخطة الملكية فتُدفع عبر منصة يوتوبيك.' : 'These apply to design and development packages; Royal Plan subscriptions are paid through Utoppick.'}
+              </p>
               <ol className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                 {(lang === 'ar'
                   ? [
@@ -741,7 +745,6 @@ export default function App() {
                 ))}
               </ol>
             </div>
-            <RoyalPlan lang={lang} />
           </div>
         </section>
 

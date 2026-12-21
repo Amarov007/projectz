@@ -21,7 +21,10 @@ export function RoyalPlan({ lang }: { lang: Lang }) {
   const shot = `${import.meta.env.BASE_URL}assets/utoppick/plans-${yearly ? 'yearly' : 'monthly'}.jpg`;
 
   return (
-    <div className="mt-10 rounded-[28px] bg-[#0D0D0D] border border-[#3DFF90]/50 p-5 sm:p-8 text-white shadow-[0_30px_70px_-35px_rgba(61,255,144,0.6)]">
+    <div className="royal-card relative mt-16 pt-14 rounded-[28px] bg-[#0D0D0D] border border-[#3DFF90]/50 px-5 pb-5 sm:px-8 sm:pb-8 text-white ">
+      <div aria-hidden="true" className="royal-crown absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-[#0D0D0D] border-2 border-[#3DFF90] flex items-center justify-center">
+        <Crown className="w-10 h-10 text-[#3DFF90] fill-[#3DFF90]/30" />
+      </div>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="space-y-3 max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#3DFF90] text-[#0D0D0D] px-4 py-1.5 text-sm font-bold">

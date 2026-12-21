@@ -232,3 +232,15 @@ main > section:first-child { padding-bottom: 40px; }
   main > section:not(:first-child) { padding-bottom: calc(5rem + var(--arc)); }
   main > section:first-child { padding-bottom: 64px; }
 }
+
+/* Royal Plan glow */
+.royal-card { box-shadow: 0 0 0 1px rgba(61, 255, 144, 0.25), 0 0 45px -8px rgba(61, 255, 144, 0.55); }
+.royal-crown { box-shadow: 0 0 22px rgba(61, 255, 144, 0.65); animation: royal-glow 2.8s ease-in-out infinite; }
+.royal-crown svg { filter: drop-shadow(0 0 8px rgba(61, 255, 144, 0.9)); }
+@keyframes royal-glow {
+  0%, 100% { box-shadow: 0 0 18px rgba(61, 255, 144, 0.45); }
+  50% { box-shadow: 0 0 45px rgba(61, 255, 144, 0.95), 0 0 80px rgba(61, 255, 144, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .royal-crown { animation: none; }
+}
