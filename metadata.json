@@ -1,0 +1,6 @@
+{
+  "name": "AMAROV007 — Digital Studio & Web Portfolio",
+  "description": "معرض أعمال AMAROV007 الاحترافي لتصميم وتطوير مواقع الويب وووردبريس بتجربة تفاعلية وثلاثية الأبعاد.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
