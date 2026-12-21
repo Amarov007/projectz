@@ -12,7 +12,7 @@
   ],
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/((?!previews/|tech/|social/|utoppick/|aistudio/|infinity).*)",
       "headers": [
         {
           "key": "Cache-Control",
