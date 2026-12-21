@@ -23,7 +23,6 @@ import {
   type ProjectItem,
 } from './data/portfolioData';
 import { ProjectStage3D } from './components/ProjectStage3D';
-import { LazySculpture3D } from './components/LazySculpture3D';
 import { ProjectModal } from './components/ProjectModal';
 import { NavDrawer } from './components/NavDrawer';
 import type { PreviewMode } from './components/LiveDevicePreview';
@@ -497,8 +496,8 @@ export default function App() {
               </h2>
               <p className="text-sm sm:text-base text-[#52524E] leading-relaxed">
                 {lang === 'ar'
-                  ? 'تطوير مواقع WordPress، قوالب Blogger، متاجر إلكترونية، وتطبيقات ويب معمارية بتفاصيل 3D خفيفة.'
-                  : 'Building WordPress sites, custom Blogger themes, e-commerce stores, and clean web apps with light 3D craft.'}
+                  ? 'تطوير مواقع WordPress، قوالب Blogger، متاجر إلكترونية، وتطبيقات ويب معمارية.'
+                  : 'Building WordPress sites, custom Blogger themes, e-commerce stores, and clean web apps.'}
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -522,13 +521,18 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-[24px] bg-[#0D0D0D] border border-white/10 p-5">
-              <div className="flex items-center justify-between text-sm font-mono-tech text-white/70 mb-2">
-                <span>{lang === 'ar' ? 'مجسّم تفاعلي' : 'Interactive 3D'}</span>
-                <span className="text-[#3DFF90]">{lang === 'ar' ? 'اسحب للتدوير' : 'Drag to rotate'}</span>
-              </div>
-              <LazySculpture3D lang={lang} />
-            </div>
+            <figure className="lg:col-span-4 relative aspect-square w-full max-w-[420px] mx-auto rounded-[24px] bg-black overflow-hidden border border-white/10 shadow-[0_24px_60px_-20px_rgba(61,255,144,0.45)]">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/infinity.jpg`}
+                alt={lang === 'ar' ? 'رمز اللانهاية وسط مخطط رقمي' : 'Infinity symbol in a digital schematic'}
+                loading="lazy"
+                decoding="async"
+                className="infinity-art w-full h-full object-cover"
+              />
+              <figcaption className="absolute bottom-4 inset-x-4 text-center font-display font-bold text-white text-sm">
+                {lang === 'ar' ? 'أفكار بلا حدود' : 'Ideas without limits'}
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -579,6 +583,18 @@ export default function App() {
                   ? 'الأسعار تبدأ من المبلغ المذكور، وتعتمد التكلفة النهائية على نطاق المشروع.'
                   : 'Starting from prices in USD. Final cost depends on project scope.'}
               </p>
+            </div>
+
+            <div role="note" className="mb-8 flex items-center gap-4 rounded-[20px] border-2 border-amber-400 bg-amber-50 p-4 sm:p-5">
+              <span aria-hidden="true" className="w-12 h-12 shrink-0 rounded-full bg-amber-400 text-[#0D0D0D] flex items-center justify-center text-2xl font-black">!</span>
+              <div>
+                <p className="font-display font-black text-lg sm:text-xl text-[#0D0D0D]">
+                  {lang === 'ar' ? 'الدفع بالليرة السورية حصراً' : 'Payment in Syrian pounds only'}
+                </p>
+                <p className="text-sm text-amber-900">
+                  {lang === 'ar' ? 'شاكرين تفهمكم' : 'Thank you for your understanding'}
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
