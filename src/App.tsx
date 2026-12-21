@@ -492,15 +492,30 @@ export default function App() {
 
             <div className="lg:col-span-4 space-y-5">
               <h2 className="font-display font-black text-3xl sm:text-4xl tracking-tight leading-tight text-[#0D0D0D]">
-                {lang === 'ar'
-                  ? 'تنفيذ عملي، سرعة عالية، وهوية واضحة.'
-                  : 'Practical execution, high speed, clear identity.'}
+                {lang === 'ar' ? 'عمار المصطفى، مطوّر ويب يبني تجارب واضحة وسريعة.' : 'Amar Al Mostafa, a web developer building clear, fast experiences.'}
               </h2>
               <p className="text-sm sm:text-base text-[#52524E] leading-relaxed">
                 {lang === 'ar'
-                  ? 'تطوير مواقع WordPress، قوالب Blogger، متاجر إلكترونية، وتطبيقات ويب معمارية.'
-                  : 'Building WordPress sites, custom Blogger themes, e-commerce stores, and clean web apps.'}
+                  ? 'أصمم وأطوّر وأستضيف منصات ويب متجاوبة ومتعددة اللغات، مهيأة لمحركات البحث، مع اهتمام بدقة البيانات وأمان المستخدم. من مشاريعي: منصة مهام ومكافآت، متجر أصول رقمية، ودليل لمقارنة شركات التمويل.'
+                  : 'I design, build and host responsive, multilingual, SEO-ready web platforms with care for data integrity and user security. My work includes a micro-task rewards platform, a digital-assets store and a funding-firms comparison hub.'}
               </p>
+              <p className="text-sm sm:text-base text-[#52524E] leading-relaxed">
+                {lang === 'ar'
+                  ? 'وإلى جانب التطوير، أنا شريك رسمي لدى BingX ومشرف على مجتمع النسخ التابع لها منذ 2022، وهي خبرة علّمتني أن أبني انطلاقاً من احتياج المستخدم الفعلي.'
+                  : 'Beyond development, I have been an official BingX partner and copy-trading community moderator since 2022, which taught me to build around real user needs.'}
+              </p>
+              <ul className="grid grid-cols-3 gap-2 text-center">
+                {[
+                  { value: '+1,600', ar: 'مستخدم نشط خلال 5 أشهر', en: 'active users in 5 months' },
+                  { value: '3', ar: 'أعضاء في فريق قدته', en: 'person team led' },
+                  { value: '2022', ar: 'شريك BingX منذ', en: 'BingX partner since' },
+                ].map((stat) => (
+                  <li key={stat.value} className="rounded-[16px] bg-white border border-[#E2E2DC] px-2 py-3">
+                    <p dir="ltr" className="font-display font-black text-xl text-[#0D0D0D]">{stat.value}</p>
+                    <p className="text-xs text-[#52524E] mt-1 leading-snug">{lang === 'ar' ? stat.ar : stat.en}</p>
+                  </li>
+                ))}
+              </ul>
               <div className="flex flex-wrap gap-3">
                 <a
                   href={ASSETS.githubUrl}
