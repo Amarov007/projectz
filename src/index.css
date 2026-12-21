@@ -10,8 +10,8 @@
   --ink: #0D0D0D;
   --ink-muted: #52524E;
   --line-light: #E2E2DC;
-  --font-display: 'Archivo', 'IBM Plex Sans Arabic', sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', 'DM Sans', sans-serif;
+  --font-display: 'Alexandria', sans-serif;
+  --font-body: 'Readex Pro', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 }
 
@@ -30,16 +30,17 @@
     color: var(--ink);
     min-height: 100svh;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeSpeed;
+    text-rendering: optimizeLegibility;
+    line-height: 1.7;
   }
 }
 
 html[dir="ltr"] body {
-  font-family: 'DM Sans', 'IBM Plex Sans Arabic', sans-serif;
+  font-family: var(--font-body);
 }
 
 html[dir="rtl"] body {
-  font-family: 'IBM Plex Sans Arabic', 'DM Sans', sans-serif;
+  font-family: var(--font-body);
 }
 
 .font-display {
@@ -189,3 +190,21 @@ html[dir="rtl"] .fx-progress { transform-origin: right; }
 @media (prefers-reduced-motion: no-preference) {
   main h1 { animation: fx-reveal 0.8s ease-out both; }
 }
+
+/* Arabic letters must stay joined and have room for dots */
+html[dir="rtl"] :is(h1, h2, h3) { letter-spacing: 0; }
+html[dir="rtl"] h1 { line-height: 1.35; }
+html[dir="rtl"] :is(h2, h3) { line-height: 1.45; }
+
+/* Copy protection (form fields stay usable) */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+img { -webkit-user-drag: none; }

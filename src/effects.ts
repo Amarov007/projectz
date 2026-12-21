@@ -7,6 +7,16 @@ export function initEffects(): () => void {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
 
+  // Copy protection: blocks copy, cut, context menu and dragging outside form fields
+  const block = (e: Event) => {
+    const el = e.target instanceof Element ? e.target : (e.target as Node | null)?.parentElement;
+    if (!el?.closest('input, textarea')) e.preventDefault();
+  };
+  ['copy', 'cut', 'contextmenu', 'dragstart'].forEach((type) => {
+    document.addEventListener(type, block);
+    cleanups.push(() => document.removeEventListener(type, block));
+  });
+
   // Spotlight: follows the mouse or finger on cards
   const spot = (e: PointerEvent) => {
     const card = (e.target as Element).closest?.<HTMLElement>(SPOT);
