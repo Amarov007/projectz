@@ -25,6 +25,7 @@ import {
 import { ProjectStage3D } from './components/ProjectStage3D';
 import { ProjectModal } from './components/ProjectModal';
 import { NavDrawer } from './components/NavDrawer';
+import { SocialLinks } from './components/SocialLinks';
 import { RoyalPlan } from './components/RoyalPlan';
 import type { PreviewMode } from './components/LiveDevicePreview';
 import { initEffects } from './effects';
@@ -202,7 +203,7 @@ export default function App() {
   const DirArrow = lang === 'ar' ? ChevronLeft : ChevronRight;
 
   return (
-    <div className="min-h-[100svh] bg-[#F6F6F4] text-[#0D0D0D] relative overflow-x-clip pb-24 md:pb-0">
+    <div className="min-h-[100svh] bg-[#F6F6F4] text-[#0D0D0D] relative overflow-x-clip">
       {/* Crisp Solid Sticky Header */}
       <header className="sticky top-0 z-40 h-16 bg-[#0D0D0D] border-b border-white/10">
         <div className="max-w-[1440px] h-full mx-auto px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
@@ -216,6 +217,8 @@ export default function App() {
           >
             AMAROV007<span className="text-[#3DFF90]">›</span>
           </a>
+
+          <SocialLinks className="flex md:hidden xl:flex shrink-0" />
 
           <nav className="hidden md:flex items-center gap-1.5 text-sm font-medium text-white/75">
             {[
@@ -857,24 +860,47 @@ export default function App() {
         </section>
       </main>
 
-      {/* COMPACT FOOTER */}
-      <footer className="bg-[#0D0D0D] text-[#F4F4F0] py-10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-          <div className="font-display font-black text-lg text-white">
-            AMAROV007<span className="text-[#3DFF90]">›</span>
-            <span className="text-white/60 font-normal ms-3">
-              {lang === 'ar' ? 'طوّر بواسطة AMAROV007' : 'Developed by AMAROV007'}
-            </span>
+      {/* FOOTER */}
+      <footer className="bg-[#0D0D0D] text-[#F4F4F0] pt-16 pb-28 md:pb-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+          <div className="flex flex-col items-center text-center gap-4">
+            <p dir="ltr" className="font-display font-black text-3xl text-white">
+              AMAROV007<span className="text-[#3DFF90]">›</span>
+            </p>
+            <p className="max-w-md text-sm text-white/65">
+              {lang === 'ar' ? 'مواقع ومتاجر وتطبيقات ويب واضحة، سريعة ومتقنة.' : 'Clear, fast, well-crafted websites, stores and web apps.'}
+            </p>
+            <SocialLinks size="lg" className="justify-center" />
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-white/70">
-            <a href="https://taskwave-ten.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">TaskWave</a>
-            <a href="https://amarix007.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">Amarix007</a>
-            <a href="https://amaro-007.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">Amaro-007</a>
-            <a href="https://amarix007.store/" target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">.store</a>
-            <a href={ASSETS.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">GitHub</a>
-            <a href={ASSETS.telegramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">Telegram</a>
+          <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 max-w-xl mx-auto text-sm">
+            <nav aria-label={lang === 'ar' ? 'أقسام الموقع' : 'Sections'}>
+              <p className="font-display font-bold text-white mb-3">{lang === 'ar' ? 'أقسام الموقع' : 'Sections'}</p>
+              <ul className="space-y-2 text-white/65">
+                {['#work', '#about', '#expertise', '#pricing', '#contact'].map((href) => (
+                  <li key={href}>
+                    <a href={href} onClick={(e) => { e.preventDefault(); scrollToSection(href); }} className="hover:text-[#3DFF90]">
+                      {lang === 'ar' ? NAV_AR[href] : href.slice(1).replace(/^./, (c) => c.toUpperCase())}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div>
+              <p className="font-display font-bold text-white mb-3">{lang === 'ar' ? 'المشاريع' : 'Projects'}</p>
+              <ul className="space-y-2 text-white/65">
+                {PROJECTS.map((project) => (
+                  <li key={project.id}>
+                    <a dir="ltr" href={project.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#3DFF90]">{project.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+
+          <p className="mt-10 border-t border-white/10 pt-5 text-center text-xs text-white/50">
+            © {new Date().getFullYear()} AMAROV007 · {lang === 'ar' ? 'جميع الحقوق محفوظة' : 'All rights reserved'}
+          </p>
         </div>
       </footer>
 
