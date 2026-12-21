@@ -623,7 +623,7 @@ export default function App() {
                   {lang === 'ar' ? 'الدفع بالليرة السورية حصراً' : 'Payment in Syrian pounds only'}
                 </p>
                 <p className="text-sm text-amber-900">
-                  {lang === 'ar' ? 'شاكرين تفهمكم' : 'Thank you for your understanding'}
+                  {lang === 'ar' ? 'الأسعار بالدولار مرجعية، وتُدفع بما يعادلها بالليرة السورية حسب سعر الصرف يوم الدفع. شاكرين تفهمكم.' : 'USD prices are a reference; pay the equivalent in Syrian pounds at the exchange rate on the payment day. Thank you for your understanding.'}
                 </p>
               </div>
             </div>
@@ -724,13 +724,13 @@ export default function App() {
                 {(lang === 'ar'
                   ? [
                       ['الاتفاق', 'يُحدَّد نطاق العمل وقيمة المشروع ومدة التنفيذ باتفاق واضح بين الطرفين قبل البدء.'],
-                      ['الدفعة الأولى 30%', 'يسدّد العميل دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل التسليم النهائي.'],
-                      ['التسليم النهائي', 'يُسلَّم المشروع نهائياً بعد استلام الدفعة الأولى، ويُسدَّد المبلغ المتبقي (70%) وفق الموعد المتفق عليه.'],
+                      ['الدفعة الأولى 30%', 'يسدّد العميل دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل بدء التنفيذ.'],
+                      ['التسليم النهائي', 'يُسدَّد المبلغ المتبقي (70%) قبل التسليم النهائي، ثم تُسلَّم الملفات والصلاحيات كاملة.'],
                     ]
                   : [
                       ['Agreement', 'Scope, price and timeline are clearly agreed by both sides before work starts.'],
-                      ['30% first payment', 'The client pays a first instalment of 30% of the agreed project value before final delivery.'],
-                      ['Final delivery', 'The project is delivered once the first payment is received; the remaining 70% is due on the agreed date.'],
+                      ['30% first payment', 'The client pays a first instalment of 30% of the agreed project value before work starts.'],
+                      ['Final delivery', 'The remaining 70% is paid before final delivery, then all files and access are handed over.'],
                     ]
                 ).map(([title, text]) => (
                   <li key={title} className="rounded-[16px] bg-[#F6F6F4] border border-[#E2E2DC] p-4">

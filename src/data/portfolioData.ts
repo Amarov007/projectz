@@ -264,6 +264,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: { ar: 'ما هي شروط الدفع؟', en: 'What are the payment terms?' },
-    a: { ar: 'دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل التسليم النهائي، والمتبقي وفق الموعد المتفق عليه.', en: 'A first payment of 30% of the agreed value before final delivery, with the rest due on the agreed date.' },
+    a: { ar: 'دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل بدء التنفيذ، و70% قبل التسليم النهائي.', en: '30% of the agreed value before work starts, and 70% before final delivery.' },
   },
 ];
