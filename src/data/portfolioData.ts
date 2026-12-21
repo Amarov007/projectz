@@ -162,6 +162,54 @@ export const PROJECTS: ProjectItem[] = [
     desktopImage: `${import.meta.env.BASE_URL}assets/previews/store-desktop.jpg`,
     mobileImage: `${import.meta.env.BASE_URL}assets/previews/store-mobile.jpg`,
   },
+  {
+    id: 'portfolio',
+    index: '07',
+    title: 'AMAROV007 PORTFOLIO',
+    domain: 'portfolio-amarov007.vercel.app',
+    url: 'https://portfolio-amarov007.vercel.app/ar',
+    category: 'portfolio',
+    categoryLabel: { ar: 'موقع شخصي', en: 'Portfolio' },
+    platform: { ar: 'Vercel', en: 'Vercel' },
+    summary: {
+      ar: 'المشاريع والخبرات والخدمات في موقع واحد.',
+      en: 'Projects, experience and services in one place.',
+    },
+    description: {
+      ar: 'المشاريع والخبرات والخدمات في موقع واحد.',
+      en: 'Projects, experience and services in one place.',
+    },
+    stack: ['Portfolio', 'Vercel'],
+    embeddable: true,
+    desktopImage: '',
+    mobileImage: '',
+  },
+  {
+    id: 'github',
+    index: '08',
+    title: 'GITHUB',
+    domain: 'github.com/Amarov007',
+    url: 'https://github.com/Amarov007',
+    category: 'portfolio',
+    categoryLabel: { ar: 'المستودعات', en: 'Repositories' },
+    platform: { ar: 'GitHub', en: 'GitHub' },
+    summary: {
+      ar: 'مستودعاتي ومشاريعي البرمجية.',
+      en: 'My code repositories and projects.',
+    },
+    description: {
+      ar: 'مستودعاتي ومشاريعي البرمجية.',
+      en: 'My code repositories and projects.',
+    },
+    stack: ['Code', 'GitHub'],
+    embeddable: false,
+    embedNote: {
+      ar: 'GitHub يمنع العرض داخل الصفحة. اضغط «فتح» للدخول مباشرة.',
+      en: 'GitHub does not allow framing. Click Open to visit.',
+    },
+    desktopImage: '',
+    mobileImage: '',
+  },
 ];
 
 export const EXPERTISE_LIST = [

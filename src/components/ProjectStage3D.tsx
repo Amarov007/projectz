@@ -23,7 +23,7 @@ export function ProjectStage3D({
   const [mode, setMode] = useState<PreviewMode>('desktop');
 
   return (
-    <article className="h-full rounded-[24px] bg-[#141413] border border-white/12 hover:border-[#3DFF90]/60 p-5 sm:p-6 flex flex-col gap-4 justify-between transition-colors duration-150">
+    <article className="h-full rounded-[24px] bg-white/[0.05] backdrop-blur-md border border-white/15 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.8)] hover:border-[#3DFF90]/60 p-5 sm:p-6 flex flex-col gap-4 justify-between transition-colors duration-150">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2 text-sm text-white/60">
           <div className="inline-flex items-center gap-2">

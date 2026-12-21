@@ -63,20 +63,27 @@ export function SitePreviewArtwork({
 
         {/* Real Website Screenshot */}
         <div className="flex-1 relative overflow-hidden bg-[#0D0D0D]">
-          <img
-            src={imgSrc}
-            alt={`${project.title} ${isMobile ? 'mobile' : 'desktop'} screenshot`}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-top block"
-          />
+          {imgSrc ? (
+            <img
+              src={imgSrc}
+              alt={`${project.title} ${isMobile ? 'mobile' : 'desktop'} screenshot`}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover object-top block"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-3 pb-10 text-center bg-[radial-gradient(circle_at_50%_40%,rgba(61,255,144,0.18),transparent_65%)]">
+              <span className="font-display font-black text-lg text-white break-words">{project.title}</span>
+              <span dir="ltr" className="text-xs font-mono-tech text-white/60 break-all">{project.domain}</span>
+            </div>
+          )}
 
           {/* Bottom Bar with Quick Action */}
           <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-center justify-between gap-2">
             {blocked ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#0D0D0D]/90 border border-white/20 px-2.5 py-0.5 text-xs font-mono-tech text-[#3DFF90]">
                 <ShieldAlert className="w-3 h-3 shrink-0" />
-                <span>SAMEORIGIN</span>
+                <span>{project.id === 'github' ? 'GitHub' : 'SAMEORIGIN'}</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0D0D]/85 border border-white/15 px-2.5 py-0.5 text-xs font-mono-tech text-white/90">

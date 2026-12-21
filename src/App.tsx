@@ -203,7 +203,7 @@ export default function App() {
   return (
     <div className="min-h-[100svh] bg-[#F6F6F4] text-[#0D0D0D] relative overflow-x-clip pb-24 md:pb-0">
       {/* Crisp Solid Sticky Header */}
-      <header className="sticky top-0 z-40 h-16 bg-[#0D0D0D] border-b border-white/10">
+      <header className="sticky top-0 z-40 h-16 bg-[#0D0D0D]/70 backdrop-blur-md border-b border-white/10">
         <div className="max-w-[1440px] h-full mx-auto px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-4">
           <a
             href="#top"
@@ -374,7 +374,7 @@ export default function App() {
         </section>
 
         {/* 2. PORTFOLIO GRID (DESKTOP) + SWIPE CAROUSEL (MOBILE) */}
-        <section id="work" className="bg-[#0D0D0D] text-[#F4F4F0] py-14 sm:py-20">
+        <section id="work" className="work-glass bg-[#0D0D0D]/80 backdrop-blur-xl text-[#F4F4F0] py-14 sm:py-20">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
               <div className="space-y-2">

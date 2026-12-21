@@ -208,3 +208,10 @@ input, textarea {
   -webkit-touch-callout: default;
 }
 img { -webkit-user-drag: none; }
+
+/* Soft light behind the translucent projects section */
+.work-glass {
+  background-image:
+    radial-gradient(60% 30% at 85% 8%, rgba(61, 255, 144, 0.14), transparent 70%),
+    radial-gradient(70% 35% at 10% 60%, rgba(61, 255, 144, 0.10), transparent 70%);
+}
