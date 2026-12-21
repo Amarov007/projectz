@@ -116,3 +116,39 @@ html[dir="rtl"] body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Infinity artwork */
+.infinity-art {
+  animation: infinity-breathe 9s ease-in-out infinite;
+}
+
+.infinity-glow {
+  background: radial-gradient(ellipse 45% 22% at 50% 48%, rgba(255, 255, 255, 0.22), transparent 70%);
+  mix-blend-mode: screen;
+  animation: infinity-glow 4.5s ease-in-out infinite;
+}
+
+.infinity-card {
+  transition: border-color 0.3s ease-out;
+}
+
+.infinity-card:hover {
+  border-color: rgba(61, 255, 144, 0.6);
+}
+
+@keyframes infinity-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes infinity-glow {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-art,
+  .infinity-glow {
+    animation: none;
+  }
+}

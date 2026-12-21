@@ -470,7 +470,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. ABOUT + LAZY INTERACTIVE 3D */}
+        {/* 3. ABOUT + INFINITY ARTWORK */}
         <section id="about" className="bg-[#F6F6F4] py-14 sm:py-20">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4">
@@ -521,16 +521,23 @@ export default function App() {
               </div>
             </div>
 
-            <figure className="lg:col-span-4 relative aspect-square w-full max-w-[420px] mx-auto rounded-[24px] bg-black overflow-hidden border border-white/10 shadow-[0_24px_60px_-20px_rgba(61,255,144,0.45)]">
+            <figure className="infinity-card group lg:col-span-4 relative isolate aspect-square w-full max-w-[420px] mx-auto rounded-[24px] bg-black overflow-hidden border border-white/10 shadow-[0_24px_60px_-20px_rgba(61,255,144,0.45)]">
               <img
-                src={`${import.meta.env.BASE_URL}assets/infinity.jpg`}
+                src={`${import.meta.env.BASE_URL}assets/infinity-v2.jpg`}
                 alt={lang === 'ar' ? 'رمز اللانهاية وسط مخطط رقمي' : 'Infinity symbol in a digital schematic'}
+                width={736}
+                height={736}
                 loading="lazy"
                 decoding="async"
                 className="infinity-art w-full h-full object-cover"
               />
-              <figcaption className="absolute bottom-4 inset-x-4 text-center font-display font-bold text-white text-sm">
-                {lang === 'ar' ? 'أفكار بلا حدود' : 'Ideas without limits'}
+              <div aria-hidden="true" className="infinity-glow absolute inset-0 pointer-events-none" />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black to-transparent pointer-events-none" />
+              <figcaption className="absolute bottom-4 inset-x-0 flex justify-center">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/60 backdrop-blur-sm px-4 py-2 font-display font-bold text-white text-sm">
+                  <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#3DFF90]" />
+                  {lang === 'ar' ? 'أفكار بلا حدود' : 'Ideas without limits'}
+                </span>
               </figcaption>
             </figure>
           </div>
