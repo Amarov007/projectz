@@ -501,6 +501,23 @@ export default function App() {
                   ? 'أصمم وأطوّر وأستضيف منصات ويب متجاوبة ومتعددة اللغات، مهيأة لمحركات البحث، مع اهتمام بدقة البيانات وأمان المستخدم. من مشاريعي: منصة مهام ومكافآت، متجر أصول رقمية، ودليل لمقارنة شركات التمويل.'
                   : 'I design, build and host responsive, multilingual, SEO-ready web platforms with care for data integrity and user security. My work includes a micro-task rewards platform, a digital-assets store and a funding-firms comparison hub.'}
               </p>
+              <p className="text-sm sm:text-base text-[#52524E] leading-relaxed">
+                {lang === 'ar'
+                  ? 'أكتب بلغات HTML وCSS وJavaScript وTypeScript وPython، وأبني الواجهات بـ React وTailwind وVite، مع قواعد بيانات PostgreSQL وSupabase، وأنظمة إدارة المحتوى مثل WordPress.'
+                  : 'I write HTML, CSS, JavaScript, TypeScript and Python, build interfaces with React, Tailwind and Vite, work with PostgreSQL and Supabase, and use content systems such as WordPress.'}
+              </p>
+              <ul dir="ltr" className="flex flex-wrap gap-2" aria-label={lang === 'ar' ? 'التقنيات' : 'Technologies'}>
+                {[
+                  ['html5', 'HTML5'], ['css3', 'CSS3'], ['javascript', 'JavaScript'], ['typescript', 'TypeScript'],
+                  ['python', 'Python'], ['react', 'React'], ['tailwindcss', 'Tailwind'], ['vitejs', 'Vite'],
+                  ['postgresql', 'PostgreSQL'], ['supabase', 'Supabase'], ['wordpress', 'WordPress'],
+                ].map(([icon, name]) => (
+                  <li key={icon} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white border border-[#E2E2DC] text-xs font-semibold text-[#0D0D0D]">
+                    <img src={`${import.meta.env.BASE_URL}assets/tech/${icon}.svg`} alt="" width={16} height={16} loading="lazy" className="w-4 h-4" />
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ul>
               <div className="flex flex-wrap gap-3">
                 <a
                   href={ASSETS.githubUrl}
