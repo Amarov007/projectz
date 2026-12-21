@@ -184,32 +184,6 @@ export const PROJECTS: ProjectItem[] = [
     desktopImage: '',
     mobileImage: '',
   },
-  {
-    id: 'github',
-    index: '08',
-    title: 'GITHUB',
-    domain: 'github.com/Amarov007',
-    url: 'https://github.com/Amarov007',
-    category: 'portfolio',
-    categoryLabel: { ar: 'المستودعات', en: 'Repositories' },
-    platform: { ar: 'GitHub', en: 'GitHub' },
-    summary: {
-      ar: 'مستودعاتي ومشاريعي البرمجية.',
-      en: 'My code repositories and projects.',
-    },
-    description: {
-      ar: 'مستودعاتي ومشاريعي البرمجية.',
-      en: 'My code repositories and projects.',
-    },
-    stack: ['Code', 'GitHub'],
-    embeddable: false,
-    embedNote: {
-      ar: 'GitHub يمنع العرض داخل الصفحة. اضغط «فتح» للدخول مباشرة.',
-      en: 'GitHub does not allow framing. Click Open to visit.',
-    },
-    desktopImage: '',
-    mobileImage: '',
-  },
 ];
 
 export const EXPERTISE_LIST = [
