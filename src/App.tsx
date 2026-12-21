@@ -25,6 +25,7 @@ import {
 import { ProjectStage3D } from './components/ProjectStage3D';
 import { ProjectModal } from './components/ProjectModal';
 import { NavDrawer } from './components/NavDrawer';
+import { RoyalPlan } from './components/RoyalPlan';
 import type { PreviewMode } from './components/LiveDevicePreview';
 import { initEffects } from './effects';
 
@@ -600,7 +601,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. PRICING ($75 / $200 / $500 USD) */}
+        {/* 5. PRICING ($75 / $200 / $350 USD) */}
         <section id="pricing" className="bg-[#F6F6F4] py-14 sm:py-20">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -740,6 +741,7 @@ export default function App() {
                 ))}
               </ol>
             </div>
+            <RoyalPlan lang={lang} />
           </div>
         </section>
 

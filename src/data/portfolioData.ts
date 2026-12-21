@@ -240,7 +240,7 @@ export const PRICING_PLANS = [
     id: 'premium',
     badge: 'PREMIUM',
     title: { ar: 'متجر / تطبيق ويب', en: 'Online Store or Web App' },
-    price: '$500',
+    price: '$350',
     features: {
       ar: ['متجر إلكتروني أو تطبيق ويب', 'لوحة تحكم متكاملة', 'مؤثرات ثلاثية الأبعاد متقدمة'],
       en: ['Online store or web app', 'Admin panel included', 'Advanced 3D effects'],
