@@ -262,4 +262,8 @@ export const FAQ_ITEMS = [
     q: { ar: 'هل الأسعار نهائية؟', en: 'Are prices fixed?' },
     a: { ar: 'الأسعار تبدأ من المبلغ المذكور، وتعتمد التكلفة النهائية على نطاق العمل.', en: 'Listed prices are starting-from estimates in USD; final cost depends on scope.' },
   },
+  {
+    q: { ar: 'ما هي شروط الدفع؟', en: 'What are the payment terms?' },
+    a: { ar: 'دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل التسليم النهائي، والمتبقي وفق الموعد المتفق عليه.', en: 'A first payment of 30% of the agreed value before final delivery, with the rest due on the agreed date.' },
+  },
 ];

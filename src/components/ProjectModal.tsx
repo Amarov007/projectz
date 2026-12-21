@@ -90,7 +90,7 @@ export function ProjectModal({
                 }`}
               >
                 <Smartphone className="w-4 h-4" />
-                <span>390px</span>
+                <span>{lang === 'ar' ? 'هاتف' : 'Mobile'}</span>
               </button>
             </div>
 
@@ -150,7 +150,7 @@ export function ProjectModal({
               }`}
             >
               <Smartphone className="w-4 h-4" />
-              <span>390px</span>
+              <span>{lang === 'ar' ? 'هاتف' : 'Mobile'}</span>
             </button>
           </div>
           <span dir="ltr" className="text-sm font-mono-tech text-white/60 truncate">

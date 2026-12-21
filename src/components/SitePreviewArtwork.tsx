@@ -86,10 +86,7 @@ export function SitePreviewArtwork({
                 <span>SAMEORIGIN</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0D0D]/85 border border-white/15 px-2.5 py-0.5 text-xs font-mono-tech text-white/90">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3DFF90]" />
-                <span>{isMobile ? '390px' : '1280px'}</span>
-              </span>
+              <span />
             )}
 
             <div className="flex items-center gap-1.5">

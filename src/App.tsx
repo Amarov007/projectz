@@ -381,6 +381,11 @@ export default function App() {
                 <h2 className="font-display font-black text-3xl sm:text-5xl tracking-tight text-white">
                   {lang === 'ar' ? 'المواقع والمشاريع' : 'Live websites'}
                 </h2>
+                <p className="inline-flex items-center gap-2 text-sm text-white/70">
+                  <span className="w-2 h-2 rounded-full bg-[#3DFF90]" />
+                  {lang === 'ar' ? 'عدد المشاريع المعروضة:' : 'Projects shown:'}
+                  <span className="font-mono-tech font-semibold text-white tabular-nums">{PROJECTS.length}</span>
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
@@ -673,7 +678,11 @@ export default function App() {
 
                     <div className="flex flex-col gap-2">
                       <a
-                        href={ASSETS.telegramUrl}
+                        href={`${ASSETS.telegramUrl}?text=${encodeURIComponent(
+                          lang === 'ar'
+                            ? `مرحباً، أرغب بطلب باقة: ${plan.title.ar} (تبدأ من ${plan.price} USD)`
+                            : `Hi, I would like the plan: ${plan.title.en} (from ${plan.price} USD)`,
+                        )}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
@@ -705,6 +714,31 @@ export default function App() {
                   </div>
                 );
               })}
+            </div>
+
+            <div className="mt-8 rounded-[24px] bg-white border border-[#E2E2DC] p-6 sm:p-8">
+              <h3 className="font-display font-bold text-xl text-[#0D0D0D]">
+                {lang === 'ar' ? 'شروط الدفع والتسليم' : 'Payment and delivery terms'}
+              </h3>
+              <ol className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {(lang === 'ar'
+                  ? [
+                      ['الاتفاق', 'يُحدَّد نطاق العمل وقيمة المشروع ومدة التنفيذ باتفاق واضح بين الطرفين قبل البدء.'],
+                      ['الدفعة الأولى 30%', 'يسدّد العميل دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل التسليم النهائي.'],
+                      ['التسليم النهائي', 'يُسلَّم المشروع نهائياً بعد استلام الدفعة الأولى، ويُسدَّد المبلغ المتبقي (70%) وفق الموعد المتفق عليه.'],
+                    ]
+                  : [
+                      ['Agreement', 'Scope, price and timeline are clearly agreed by both sides before work starts.'],
+                      ['30% first payment', 'The client pays a first instalment of 30% of the agreed project value before final delivery.'],
+                      ['Final delivery', 'The project is delivered once the first payment is received; the remaining 70% is due on the agreed date.'],
+                    ]
+                ).map(([title, text]) => (
+                  <li key={title} className="rounded-[16px] bg-[#F6F6F4] border border-[#E2E2DC] p-4">
+                    <p className="font-display font-bold text-[#0D0D0D]">{title}</p>
+                    <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed">{text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
