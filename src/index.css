@@ -152,3 +152,40 @@ html[dir="rtl"] body {
     animation: none;
   }
 }
+
+/* Interactions (see effects.ts) */
+[data-spot] {
+  background-image: radial-gradient(220px circle at var(--mx) var(--my), rgba(61, 255, 144, 0.16), transparent 70%);
+}
+
+[data-reveal="wait"] { opacity: 0; }
+[data-reveal="in"] { animation: fx-reveal 0.6s ease-out both; }
+
+@keyframes fx-reveal {
+  from { opacity: 0; translate: 0 24px; filter: blur(6px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+.fx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--signal);
+  transform-origin: left;
+  z-index: 100;
+  pointer-events: none;
+}
+html[dir="rtl"] .fx-progress { transform-origin: right; }
+
+.fx-spark {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 101;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main h1 { animation: fx-reveal 0.8s ease-out both; }
+}

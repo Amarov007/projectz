@@ -26,6 +26,7 @@ import { ProjectStage3D } from './components/ProjectStage3D';
 import { ProjectModal } from './components/ProjectModal';
 import { NavDrawer } from './components/NavDrawer';
 import type { PreviewMode } from './components/LiveDevicePreview';
+import { initEffects } from './effects';
 
 const NAV_AR: Record<string, string> = {
   '#work': 'الأعمال', '#about': 'نبذة', '#expertise': 'الخدمات', '#pricing': 'الأسعار', '#contact': 'تواصل',
@@ -35,6 +36,7 @@ const FILTER_AR = { all: 'الكل', webapp: 'تطبيقات', commerce: 'متا
 export default function App() {
   const [lang, setLang] = useState<Lang>('ar');
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => initEffects(), []);
   const [modalState, setModalState] = useState<{
     project: ProjectItem | null;
     mode: PreviewMode;
