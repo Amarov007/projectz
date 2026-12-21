@@ -67,27 +67,29 @@ export default function App() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   }, [lang]);
 
-  // Active section spy via IntersectionObserver (zero scroll listener cost)
+  // Active section spy: the last section whose top passed 40% of the screen (works for very tall sections)
   useEffect(() => {
     const ids = ['work', 'about', 'expertise', 'pricing', 'contact'];
-    const els = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (els.length === 0) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveSection(`#${visible.target.id}`);
-        }
-      },
-      { rootMargin: '-25% 0px -45% 0px', threshold: [0.15, 0.4] },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = `#${id}`;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = '#contact';
+      setActiveSection(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   const filteredProjects =
@@ -492,30 +494,13 @@ export default function App() {
 
             <div className="lg:col-span-4 space-y-5">
               <h2 className="font-display font-black text-3xl sm:text-4xl tracking-tight leading-tight text-[#0D0D0D]">
-                {lang === 'ar' ? 'عمار المصطفى، مطوّر ويب يبني تجارب واضحة وسريعة.' : 'Amar Al Mostafa, a web developer building clear, fast experiences.'}
+                {lang === 'ar' ? 'AMAROV007، مطوّر ويب يبني تجارب واضحة وسريعة.' : 'AMAROV007, a web developer building clear, fast experiences.'}
               </h2>
               <p className="text-sm sm:text-base text-[#52524E] leading-relaxed">
                 {lang === 'ar'
                   ? 'أصمم وأطوّر وأستضيف منصات ويب متجاوبة ومتعددة اللغات، مهيأة لمحركات البحث، مع اهتمام بدقة البيانات وأمان المستخدم. من مشاريعي: منصة مهام ومكافآت، متجر أصول رقمية، ودليل لمقارنة شركات التمويل.'
                   : 'I design, build and host responsive, multilingual, SEO-ready web platforms with care for data integrity and user security. My work includes a micro-task rewards platform, a digital-assets store and a funding-firms comparison hub.'}
               </p>
-              <p className="text-sm sm:text-base text-[#52524E] leading-relaxed">
-                {lang === 'ar'
-                  ? 'وإلى جانب التطوير، أنا شريك رسمي لدى BingX ومشرف على مجتمع النسخ التابع لها منذ 2022، وهي خبرة علّمتني أن أبني انطلاقاً من احتياج المستخدم الفعلي.'
-                  : 'Beyond development, I have been an official BingX partner and copy-trading community moderator since 2022, which taught me to build around real user needs.'}
-              </p>
-              <ul className="grid grid-cols-3 gap-2 text-center">
-                {[
-                  { value: '+1,600', ar: 'مستخدم نشط خلال 5 أشهر', en: 'active users in 5 months' },
-                  { value: '3', ar: 'أعضاء في فريق قدته', en: 'person team led' },
-                  { value: '2022', ar: 'شريك BingX منذ', en: 'BingX partner since' },
-                ].map((stat) => (
-                  <li key={stat.value} className="rounded-[16px] bg-white border border-[#E2E2DC] px-2 py-3">
-                    <p dir="ltr" className="font-display font-black text-xl text-[#0D0D0D]">{stat.value}</p>
-                    <p className="text-xs text-[#52524E] mt-1 leading-snug">{lang === 'ar' ? stat.ar : stat.en}</p>
-                  </li>
-                ))}
-              </ul>
               <div className="flex flex-wrap gap-3">
                 <a
                   href={ASSETS.githubUrl}
@@ -840,7 +825,7 @@ export default function App() {
       {/* Mobile Floating Bottom Nav */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-3 inset-x-3 z-40 max-w-[360px] mx-auto rounded-full bg-[#0D0D0D] border border-white/20 px-2 py-1.5 flex items-center justify-between gap-1"
+        className="md:hidden fixed bottom-3 inset-x-3 z-40 max-w-[360px] mx-auto rounded-full bg-[#0D0D0D]/60 backdrop-blur-md border border-white/20 shadow-lg px-2 py-1.5 flex items-center justify-between gap-1"
       >
         {[
           { href: '#work', icon: Briefcase, label: 'Work' },
