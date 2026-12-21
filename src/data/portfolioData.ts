@@ -181,8 +181,8 @@ export const PROJECTS: ProjectItem[] = [
     },
     stack: ['Portfolio', 'Vercel'],
     embeddable: true,
-    desktopImage: '',
-    mobileImage: '',
+    desktopImage: `${import.meta.env.BASE_URL}assets/previews/portfolio-desktop.jpg`,
+    mobileImage: `${import.meta.env.BASE_URL}assets/previews/portfolio-mobile.jpg`,
   },
 ];
 
