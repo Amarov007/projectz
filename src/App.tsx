@@ -604,6 +604,37 @@ export default function App() {
           </div>
         </section>
 
+        {/* HOW WE WORK */}
+        <section id="process" className="bg-white py-14 sm:py-20">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+            <h2 className="font-display font-black text-3xl sm:text-5xl tracking-tight text-[#0D0D0D] mb-8">
+              {lang === 'ar' ? 'كيف نشتغل' : 'How we work'}
+            </h2>
+            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {(lang === 'ar'
+                ? [
+                    ['الطلب', 'ترسل فكرة مشروعك عبر تيليجرام أو نموذج التواصل.'],
+                    ['الاتفاق', 'نحدد النطاق والسعر والمدة، وتُسدَّد الدفعة الأولى 30%.'],
+                    ['التنفيذ', 'أصمم وأطوّر، وتتابع التقدم وتبدي ملاحظاتك.'],
+                    ['التسليم', 'تُسدَّد الـ70% المتبقية ثم تستلم الملفات والصلاحيات.'],
+                  ]
+                : [
+                    ['Request', 'Send your idea on Telegram or through the contact form.'],
+                    ['Agreement', 'We agree scope, price and timeline; the 30% first payment is made.'],
+                    ['Build', 'I design and develop while you follow progress and give feedback.'],
+                    ['Handover', 'The remaining 70% is paid, then you receive files and access.'],
+                  ]
+              ).map(([title, text], i) => (
+                <li key={title} className="rounded-[20px] bg-[#F6F6F4] border border-[#E2E2DC] p-5">
+                  <span className="inline-flex w-10 h-10 items-center justify-center rounded-full bg-[#0D0D0D] text-[#3DFF90] font-display font-black">{i + 1}</span>
+                  <h3 className="mt-4 font-display font-bold text-lg text-[#0D0D0D]">{title}</h3>
+                  <p className="mt-1.5 text-sm text-[#52524E] leading-relaxed">{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* 5. PRICING ($75 / $200 / $350 USD) */}
         <section id="pricing" className="bg-[#F6F6F4] py-14 sm:py-20">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
@@ -903,6 +934,17 @@ export default function App() {
           </p>
         </div>
       </footer>
+
+      {/* Floating Telegram button */}
+      <a
+        href={ASSETS.telegramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={lang === 'ar' ? 'تواصل عبر تيليجرام' : 'Contact on Telegram'}
+        className="fixed end-4 bottom-24 md:bottom-6 z-40 w-13 h-13 rounded-full bg-[#3DFF90] text-[#0D0D0D] flex items-center justify-center shadow-[0_10px_30px_-8px_rgba(61,255,144,0.8)] active:scale-95 transition-transform"
+      >
+        <Send className="w-5 h-5" />
+      </a>
 
       {/* Mobile Floating Bottom Nav */}
       <nav

@@ -128,14 +128,14 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Cloud-hosted trading & automation app.',
     },
     description: {
-      ar: 'تطبيق سحابي على Cloud Run (يفتح في تبويب جديد بسبب SAMEORIGIN).',
-      en: 'Cloud Run app (opens in a new tab due to X-Frame-Options: SAMEORIGIN).',
+      ar: 'تطبيق سحابي على Cloud Run (يفتح في تبويب جديد).',
+      en: 'Cloud Run app (opens in a new tab).',
     },
     stack: ['Cloud Run', 'Web App'],
     embeddable: false,
     embedNote: {
-      ar: 'محجوب التضمين من الخادم (X-Frame-Options: SAMEORIGIN). اضغط «فتح» للدخول مباشرة.',
-      en: 'Framing restricted by X-Frame-Options: SAMEORIGIN. Click Open to visit live.',
+      ar: 'هذا الموقع يُفتح في تبويب جديد. اضغط «فتح» للدخول مباشرة.',
+      en: 'This site opens in a new tab. Click Open to visit.',
     },
     desktopImage: `${import.meta.env.BASE_URL}assets/previews/remix-desktop.jpg`,
     mobileImage: `${import.meta.env.BASE_URL}assets/previews/remix-mobile.jpg`,
@@ -242,8 +242,8 @@ export const PRICING_PLANS = [
     title: { ar: 'متجر / تطبيق ويب', en: 'Online Store or Web App' },
     price: '$350',
     features: {
-      ar: ['متجر إلكتروني أو تطبيق ويب', 'لوحة تحكم متكاملة', 'مؤثرات ثلاثية الأبعاد متقدمة'],
-      en: ['Online store or web app', 'Admin panel included', 'Advanced 3D effects'],
+      ar: ['متجر إلكتروني أو تطبيق ويب', 'لوحة تحكم متكاملة', 'إدارة المنتجات والطلبات'],
+      en: ['Online store or web app', 'Admin panel included', 'Product and order management'],
     },
     cta: { ar: 'اطلب هذه الباقة', en: 'Request this plan' },
   },
@@ -256,7 +256,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: { ar: 'لماذا بعض المواقع تفتح خارجياً فقط؟', en: 'Why do some sites open in a new tab?' },
-    a: { ar: 'بسبب سياسة الخادم X-Frame-Options: SAMEORIGIN مثل Remix Amar X007.', en: 'Servers with X-Frame-Options: SAMEORIGIN block framing, so Open launches the live site directly.' },
+    a: { ar: 'لأن بعض المواقع لا تسمح بعرضها داخل صفحة أخرى لأسباب أمنية، فنفتحها مباشرة.', en: 'Some sites do not allow being shown inside another page for security reasons, so they open directly.' },
   },
   {
     q: { ar: 'هل الأسعار نهائية؟', en: 'Are prices fixed?' },
