@@ -12,6 +12,10 @@ import {
   Layers,
   Tag,
   MessageCircle,
+  Banknote,
+  ArrowLeftRight,
+  Wallet,
+  Clock,
 } from 'lucide-react';
 import {
   ASSETS,
@@ -26,6 +30,7 @@ import { ProjectStage3D } from './components/ProjectStage3D';
 import { ProjectModal } from './components/ProjectModal';
 import { NavDrawer } from './components/NavDrawer';
 import { SocialLinks } from './components/SocialLinks';
+import { TechStack, Logo } from './components/TechStack';
 import { RoyalPlan } from './components/RoyalPlan';
 import type { PreviewMode } from './components/LiveDevicePreview';
 import { initEffects } from './effects';
@@ -346,33 +351,21 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative w-full h-[380px] sm:h-[440px] rounded-[24px] bg-[#0D0D0D] overflow-hidden border border-[#0D0D0D]/15">
-                <img
-                  src={ASSETS.dispersionArt}
-                  alt="AMAROV007 portrait artwork"
-                  loading="eager"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D]/90 via-transparent to-transparent" />
-                <div className="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="font-display font-black text-xl sm:text-2xl text-white">
-                      {lang === 'ar' ? 'طوّر بواسطة AMAROV007' : 'Developed by AMAROV007'}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('#work')}
-                    aria-label="Scroll to projects"
-                    className="w-11 h-11 rounded-full bg-[#3DFF90] hover:bg-[#2EEB7F] text-[#0D0D0D] flex items-center justify-center shrink-0 cursor-pointer"
-                  >
-                    <ChevronDown className="w-5 h-5" />
-                  </button>
+            <div className="lg:col-span-5 flex flex-col items-center gap-5">
+              <div className="relative w-full max-w-[300px] sm:max-w-[400px] aspect-square">
+                <div aria-hidden="true" className="hero-ring absolute inset-0 rounded-full" />
+                <div className="absolute inset-[10px] rounded-full overflow-hidden bg-[#0D0D0D] border-[6px] border-white">
+                  <img src={ASSETS.dispersionArt} alt="AMAROV007 portrait artwork" loading="eager" decoding="async" className="w-full h-full object-cover object-center" />
                 </div>
+                {([['react', 'top-[8%] left-[4%]'], ['typescript', 'top-[8%] right-[4%]'], ['openai', 'bottom-[8%] left-[4%]'], ['claude', 'bottom-[8%] right-[4%]']] as const).map(([icon, pos]) => (
+                  <span key={icon} aria-hidden="true" className={`absolute ${pos} w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-[#E2E2DC] shadow-lg flex items-center justify-center`}>
+                    <Logo name={icon} size={28} />
+                  </span>
+                ))}
               </div>
+              <p className="font-display font-black text-lg sm:text-xl">
+                {lang === 'ar' ? 'طوّر بواسطة AMAROV007' : 'Developed by AMAROV007'}
+              </p>
             </div>
           </div>
         </section>
@@ -515,18 +508,7 @@ export default function App() {
                   ? 'أكتب بلغات HTML وCSS وJavaScript وTypeScript وPython، وأبني الواجهات بـ React وTailwind وVite، مع قواعد بيانات PostgreSQL وSupabase، وأنظمة إدارة المحتوى مثل WordPress.'
                   : 'I write HTML, CSS, JavaScript, TypeScript and Python, build interfaces with React, Tailwind and Vite, work with PostgreSQL and Supabase, and use content systems such as WordPress.'}
               </p>
-              <ul dir="ltr" className="flex flex-wrap gap-2" aria-label={lang === 'ar' ? 'التقنيات' : 'Technologies'}>
-                {[
-                  ['html5', 'HTML5'], ['css3', 'CSS3'], ['javascript', 'JavaScript'], ['typescript', 'TypeScript'],
-                  ['python', 'Python'], ['react', 'React'], ['tailwindcss', 'Tailwind'], ['vitejs', 'Vite'],
-                  ['postgresql', 'PostgreSQL'], ['supabase', 'Supabase'], ['wordpress', 'WordPress'],
-                ].map(([icon, name]) => (
-                  <li key={icon} className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white border border-[#E2E2DC] text-xs font-semibold text-[#0D0D0D]">
-                    <img src={`${import.meta.env.BASE_URL}assets/tech/${icon}.svg`} alt="" width={16} height={16} loading="lazy" className="w-4 h-4" />
-                    <span>{name}</span>
-                  </li>
-                ))}
-              </ul>
+              
               <div className="flex flex-wrap gap-3">
                 <a
                   href={ASSETS.githubUrl}
@@ -569,6 +551,7 @@ export default function App() {
               </figcaption>
             </figure>
           </div>
+          <TechStack lang={lang} />
         </section>
 
         {/* 4. SERVICES */}
@@ -594,6 +577,11 @@ export default function App() {
                     </span>
                     <span className="text-[#52524E]">{item.tag}</span>
                   </div>
+                  <div className="flex gap-2">
+                    {item.logos.map((logo) => (
+                      <span key={logo} className="w-12 h-12 rounded-full bg-white border border-[#E2E2DC] flex items-center justify-center"><Logo name={logo} size={26} /></span>
+                    ))}
+                  </div>
                   <h3 className="font-display font-bold text-lg text-[#0D0D0D]">
                     {item.title[lang]}
                   </h3>
@@ -614,13 +602,13 @@ export default function App() {
               {(lang === 'ar'
                 ? [
                     ['الطلب', 'ترسل فكرة مشروعك عبر تيليجرام أو نموذج التواصل.'],
-                    ['الاتفاق', 'نحدد النطاق والسعر والمدة، وتُسدَّد الدفعة الأولى 30%.'],
+                    ['الاتفاق', 'نحدد النطاق والسعر والمدة (3 إلى 15 يوماً)، وتُسدَّد الدفعة الأولى 30%.'],
                     ['التنفيذ', 'أصمم وأطوّر، وتتابع التقدم وتبدي ملاحظاتك.'],
                     ['التسليم', 'تُسدَّد الـ70% المتبقية ثم تستلم الملفات والصلاحيات.'],
                   ]
                 : [
                     ['Request', 'Send your idea on Telegram or through the contact form.'],
-                    ['Agreement', 'We agree scope, price and timeline; the 30% first payment is made.'],
+                    ['Agreement', 'We agree scope, price and timeline (3 to 15 days); the 30% first payment is made.'],
                     ['Build', 'I design and develop while you follow progress and give feedback.'],
                     ['Handover', 'The remaining 70% is paid, then you receive files and access.'],
                   ]
@@ -651,16 +639,29 @@ export default function App() {
               </p>
             </div>
 
-            <div role="note" className="mb-8 flex items-center gap-4 rounded-[20px] border-2 border-amber-400 bg-amber-50 p-4 sm:p-5">
-              <span aria-hidden="true" className="w-12 h-12 shrink-0 rounded-full bg-amber-400 text-[#0D0D0D] flex items-center justify-center text-2xl font-black">!</span>
-              <div>
-                <p className="font-display font-black text-lg sm:text-xl text-[#0D0D0D]">
-                  {lang === 'ar' ? 'الدفع بالليرة السورية حصراً' : 'Payment in Syrian pounds only'}
-                </p>
-                <p className="text-sm text-amber-900">
-                  {lang === 'ar' ? 'الأسعار بالدولار مرجعية، وتُدفع بما يعادلها بالليرة السورية حسب سعر الصرف يوم الدفع. شاكرين تفهمكم.' : 'USD prices are a reference; pay the equivalent in Syrian pounds at the exchange rate on the payment day. Thank you for your understanding.'}
-                </p>
+            <div role="note" className="mb-8 rounded-[24px] bg-[#0D0D0D] text-white border border-[#3DFF90]/40 p-5 sm:p-7 space-y-5">
+              <div className="flex items-center gap-4">
+                <span aria-hidden="true" className="w-16 h-16 shrink-0 rounded-full bg-[#3DFF90] text-[#0D0D0D] ring-4 ring-[#3DFF90]/25 flex flex-col items-center justify-center">
+                  <Banknote className="w-6 h-6" />
+                  <span className="text-xs font-black leading-none mt-0.5">ل.س</span>
+                </span>
+                <div>
+                  <p className="font-display font-black text-xl sm:text-2xl">{lang === 'ar' ? 'الدفع بالليرة السورية' : 'Payment in Syrian pounds'}</p>
+                  <p className="text-sm text-white/70">{lang === 'ar' ? 'لباقات التصميم والتطوير. شاكرين تفهمكم.' : 'For design and development packages. Thank you.'}</p>
+                </div>
               </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                {([
+                  [ArrowLeftRight, lang === 'ar' ? 'الأسعار بالدولار مرجعية، وتُحسب بسعر الصرف يوم الدفع' : 'USD prices are a reference, converted at the payment-day rate'],
+                  [Wallet, lang === 'ar' ? 'دفعة أولى 30% والباقي 70% قبل التسليم' : '30% first, 70% before delivery'],
+                  [Clock, lang === 'ar' ? 'مدة التنفيذ من 3 إلى 15 يوماً حسب حجم المشروع' : 'Delivery in 3 to 15 days, depending on project size'],
+                ] as const).map(([Icon, text]) => (
+                  <li key={text} className="flex items-center gap-3 rounded-[16px] bg-white/[0.06] border border-white/10 p-3">
+                    <span className="w-10 h-10 shrink-0 rounded-full bg-[#3DFF90]/15 text-[#3DFF90] flex items-center justify-center"><Icon className="w-5 h-5" /></span>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
@@ -762,12 +763,12 @@ export default function App() {
               <ol className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                 {(lang === 'ar'
                   ? [
-                      ['الاتفاق', 'يُحدَّد نطاق العمل وقيمة المشروع ومدة التنفيذ باتفاق واضح بين الطرفين قبل البدء.'],
+                      ['الاتفاق', 'يُحدَّد نطاق العمل وقيمة المشروع ومدة التنفيذ (من 3 إلى 15 يوماً حسب حجم المشروع) باتفاق واضح بين الطرفين قبل البدء.'],
                       ['الدفعة الأولى 30%', 'يسدّد العميل دفعة أولى تعادل 30% من قيمة المشروع المتفق عليها قبل بدء التنفيذ.'],
                       ['التسليم النهائي', 'يُسدَّد المبلغ المتبقي (70%) قبل التسليم النهائي، ثم تُسلَّم الملفات والصلاحيات كاملة.'],
                     ]
                   : [
-                      ['Agreement', 'Scope, price and timeline are clearly agreed by both sides before work starts.'],
+                      ['Agreement', 'Scope, price and timeline (3 to 15 days by project size) are clearly agreed by both sides before work starts.'],
                       ['30% first payment', 'The client pays a first instalment of 30% of the agreed project value before work starts.'],
                       ['Final delivery', 'The remaining 70% is paid before final delivery, then all files and access are handed over.'],
                     ]

@@ -192,24 +192,28 @@ export const EXPERTISE_LIST = [
     title: { ar: 'مواقع WordPress', en: 'WordPress Websites' },
     desc: { ar: 'مواقع سريعة وسهلة التعديل والإدارة.', en: 'Fast, manageable WordPress sites.' },
     tag: 'WordPress',
+    logos: ['wordpress'],
   },
   {
     index: '02',
     title: { ar: 'المتاجر الإلكترونية', en: 'Online Stores' },
     desc: { ar: 'عرض منظم للمنتجات وسهولة الطلب.', en: 'Clean storefronts built for ordering.' },
     tag: 'E-Commerce',
+    logos: ['react', 'supabase'],
   },
   {
     index: '03',
     title: { ar: 'تطبيقات الويب و Vercel', en: 'Web Apps & Vercel' },
     desc: { ar: 'واجهات حديثة جاهزة للرفع عبر GitHub.', en: 'Modern React & GitHub-to-Vercel apps.' },
     tag: 'Web Apps',
+    logos: ['react', 'vercel', 'github'],
   },
   {
     index: '04',
     title: { ar: 'قوالب Blogger و SEO', en: 'Blogger & SEO' },
     desc: { ar: 'تخصيص قوالب وتهيئة لمحركات البحث.', en: 'Custom Blogger themes & search setup.' },
     tag: 'Blogger · SEO',
+    logos: ['blogger'],
   },
 ];
 
@@ -261,6 +265,10 @@ export const FAQ_ITEMS = [
   {
     q: { ar: 'هل الأسعار نهائية؟', en: 'Are prices fixed?' },
     a: { ar: 'الأسعار تبدأ من المبلغ المذكور، وتعتمد التكلفة النهائية على نطاق العمل.', en: 'Listed prices are starting-from estimates in USD; final cost depends on scope.' },
+  },
+  {
+    q: { ar: 'كم تستغرق مدة التنفيذ؟', en: 'How long does a project take?' },
+    a: { ar: 'من 3 أيام إلى 15 يوماً حسب حجم المشروع، وتُحدَّد المدة قبل البدء.', en: '3 to 15 days depending on project size, agreed before work starts.' },
   },
   {
     q: { ar: 'ما هي شروط الدفع؟', en: 'What are the payment terms?' },

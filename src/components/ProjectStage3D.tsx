@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import type { Lang, ProjectItem } from '../data/portfolioData';
+import { Logo } from './TechStack';
 import { LiveDevicePreview, type PreviewMode } from './LiveDevicePreview';
+
+const LOGOS: Record<string, string> = { Vercel: 'vercel', Blogger: 'blogger', 'Cloud Run': 'googlecloud' };
 
 interface ProjectStage3DProps {
   project: ProjectItem;
@@ -59,6 +62,9 @@ export function ProjectStage3D({
         <div className="flex items-center gap-2 text-sm font-mono-tech text-white/55">
           {project.stack.map((tech, idx) => (
             <span key={tech} className="inline-flex items-center gap-2">
+              {LOGOS[tech] && (
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center"><Logo name={LOGOS[tech]} size={14} /></span>
+              )}
               <span>{tech}</span>
               {idx < project.stack.length - 1 && (
                 <span aria-hidden="true" className="text-white/25">·</span>

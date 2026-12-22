@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X, ArrowUpRight, Globe } from 'lucide-react';
 import { ASSETS, type Lang } from '../data/portfolioData';
 
@@ -10,6 +11,18 @@ interface NavDrawerProps {
 }
 
 export function NavDrawer({ open, lang, onClose, onToggleLang, onNavigate }: NavDrawerProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const links = [

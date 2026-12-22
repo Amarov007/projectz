@@ -233,6 +233,12 @@ main > section:first-child { padding-bottom: 40px; }
   main > section:first-child { padding-bottom: 64px; }
 }
 
+/* Circular hero ring */
+.hero-ring {
+  background: conic-gradient(#3dff90, #0d0d0d, #3dff90, #0d0d0d, #3dff90);
+  box-shadow: 0 25px 60px -25px rgba(61, 255, 144, 0.8);
+}
+
 /* Royal Plan glow */
 .royal-card {
   background-image:
