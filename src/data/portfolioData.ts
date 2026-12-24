@@ -222,7 +222,7 @@ export const PRICING_PLANS = [
     id: 'basic',
     badge: 'BASIC',
     title: { ar: 'صفحة هبوط / بورتفوليو', en: 'Landing or Portfolio' },
-    price: '$75',
+    price: '12,325',
     features: {
       ar: ['صفحة هبوط أو موقع أعمال شخصي', 'تصميم متجاوب للجوال وسطح المكتب', 'روابط تواصل مباشرة'],
       en: ['One-page landing or portfolio site', 'Responsive mobile & desktop layout', 'Direct contact links'],
@@ -233,7 +233,7 @@ export const PRICING_PLANS = [
     id: 'professional',
     badge: 'PROFESSIONAL',
     title: { ar: 'موقع تجاري / بلوجر', en: 'Business Site or Blogger' },
-    price: '$200',
+    price: '30,450',
     features: {
       ar: ['موقع تجاري متعدد الصفحات أو قالب بلوجر', 'تهيئة أساسية لمحركات البحث', 'حركات انتقالية سلسة'],
       en: ['Multi-page site or custom Blogger theme', 'Basic SEO setup', 'Smooth animations'],
@@ -244,7 +244,7 @@ export const PRICING_PLANS = [
     id: 'premium',
     badge: 'PREMIUM',
     title: { ar: 'متجر / تطبيق ويب', en: 'Online Store or Web App' },
-    price: '$350',
+    price: '52,200',
     features: {
       ar: ['متجر إلكتروني أو تطبيق ويب', 'لوحة تحكم متكاملة', 'إدارة المنتجات والطلبات'],
       en: ['Online store or web app', 'Admin panel included', 'Product and order management'],
@@ -264,7 +264,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: { ar: 'هل الأسعار نهائية؟', en: 'Are prices fixed?' },
-    a: { ar: 'الأسعار تبدأ من المبلغ المذكور، وتعتمد التكلفة النهائية على نطاق العمل.', en: 'Listed prices are starting-from estimates in USD; final cost depends on scope.' },
+    a: { ar: 'الأسعار تبدأ من المبلغ المذكور، وتعتمد التكلفة النهائية على نطاق العمل.', en: 'Listed prices are starting-from estimates in new Syrian pounds; final cost depends on scope.' },
   },
   {
     q: { ar: 'كم تستغرق مدة التنفيذ؟', en: 'How long does a project take?' },
