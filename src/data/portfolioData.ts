@@ -184,6 +184,28 @@ export const PROJECTS: ProjectItem[] = [
     desktopImage: `${import.meta.env.BASE_URL}assets/previews/portfolio-desktop.jpg`,
     mobileImage: `${import.meta.env.BASE_URL}assets/previews/portfolio-mobile.jpg`,
   },
+  {
+    id: 'amarov007-gaming',
+    index: '08',
+    title: 'AMAROV007 GAMING',
+    domain: 'amarov007gaming.blogspot.com',
+    url: 'https://amarov007gaming.blogspot.com/',
+    category: 'portal',
+    categoryLabel: { ar: 'مدونة ألعاب', en: 'Gaming Blog' },
+    platform: { ar: 'Blogger', en: 'Blogger' },
+    summary: {
+      ar: 'لقطات وفيديوهات ألعاب وقصص وحقائق.',
+      en: 'Gaming clips, videos, stories and facts.',
+    },
+    description: {
+      ar: 'AMAROV007 Gaming — مدونة على Blogger للقطات وفيديوهات الألعاب، وقصص وحقائق عن Elden Ring و Minecraft و Dark Souls وغيرها.',
+      en: 'AMAROV007 Gaming — a Blogger site with gaming clips and videos, plus stories and facts about Elden Ring, Minecraft, Dark Souls and more.',
+    },
+    stack: ['Blogger', 'Gaming'],
+    embeddable: true,
+    desktopImage: `${import.meta.env.BASE_URL}assets/previews/gaming-desktop.jpg`,
+    mobileImage: `${import.meta.env.BASE_URL}assets/previews/gaming-mobile.jpg`,
+  },
 ];
 
 export const EXPERTISE_LIST = [
